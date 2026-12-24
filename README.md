@@ -3,6 +3,24 @@
 A small FastAPI service that answers questions over a set of documents and cites the passages it used.
 Built with LangChain. Retrieval is measured; answer generation is **not yet evaluated** (see below).
 
+## In plain words
+
+You ask a question. The service first finds the few paragraphs most likely to hold the answer, then asks a language model to answer using only those, and shows which paragraphs it used. Without a model it still returns the paragraphs.
+
+## Flow
+
+```mermaid
+flowchart LR
+    Q[Question] --> B["Keyword search (BM25)"]
+    Q --> V["Embedding search (MiniLM)"]
+    B --> H["Hybrid: reciprocal rank fusion"]
+    V --> H
+    H --> K[Top numbered passages]
+    K --> C{LLM configured?}
+    C -- yes --> L[LLM answer with citations]
+    C -- no --> R[Passages only]
+```
+
 ## How it works
 
 ```
