@@ -9,17 +9,11 @@ You ask a question. The service first finds the few paragraphs most likely to ho
 
 ## Flow
 
-```mermaid
-flowchart LR
-    Q[Question] --> B["Keyword search (BM25)"]
-    Q --> V["Embedding search (MiniLM)"]
-    B --> H["Hybrid: reciprocal rank fusion"]
-    V --> H
-    H --> K[Top numbered passages]
-    K --> C{LLM configured?}
-    C -- yes --> L[LLM answer with citations]
-    C -- no --> R[Passages only]
-```
+![Architecture](docs/architecture.png)
+
+**[Watch the whiteboard explainer video](docs/explainer.mp4)** (narrated, under 2 minutes)
+
+Both are generated with Pillow by [`docs/make_diagrams.py`](docs/make_diagrams.py).
 
 ## Sample output
 
