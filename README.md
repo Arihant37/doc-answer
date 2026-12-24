@@ -21,6 +21,36 @@ flowchart LR
     C -- no --> R[Passages only]
 ```
 
+## Sample output
+
+`POST /ask` with no model configured (real response, passage text shortened here):
+
+```json
+{"question": "Who won Super Bowl 50?", "k": 2, "method": "hybrid"}
+```
+
+```json
+{
+  "answer": null,
+  "generation": "off",
+  "sources": [
+    {
+      "n": 1,
+      "id": "p0",
+      "title": "Super Bowl 50",
+      "text": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) for the 2015 season. The American Football Conferenc..."
+    },
+    {
+      "n": 2,
+      "id": "p31",
+      "title": "Super Bowl 50",
+      "text": "In addition to the Vince Lombardi Trophy that all Super Bowl champions receive, the winner of Super Bowl 50 will also receive a large, 18-karat gold-plated \"50\"..."
+    }
+  ],
+  "message": "Generation is off: set LLM_BASE_URL and LLM_MODEL (and LLM_API_KEY if the server needs one)."
+}
+```
+
 ## How it works
 
 ```
